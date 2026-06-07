@@ -1,0 +1,56 @@
+{
+  "strict_variables": true,
+  "cases": [
+    {
+      "name": "welcome_prompt",
+      "tags": ["smoke", "copy"],
+      "template": "Hello {name}, welcome to {product}. Keep the reply short and helpful.",
+      "variables": {
+        "name": "Ada",
+        "product": "Prompt Pulse"
+      },
+      "checks": {
+        "required": ["Hello", "Prompt Pulse", "helpful"],
+        "forbidden": ["password", "secret"],
+        "regex": ["welcome to .+\\."],
+        "max_length": 120
+      }
+    },
+    {
+      "name": "summary_template_compare",
+      "tags": ["regression", "compare"],
+      "templates": [
+        {
+          "name": "brief",
+          "template": "Write a {tone} summary about {topic} in three bullet points."
+        },
+        {
+          "name": "guarded",
+          "template": "Write a {tone} summary about {topic} in three bullet points. Do not invent facts."
+        }
+      ],
+      "variables": [
+        {
+          "name": "release_notes",
+          "values": {
+            "tone": "clear",
+            "topic": "release notes"
+          }
+        },
+        {
+          "name": "support_reply",
+          "values": {
+            "tone": "friendly",
+            "topic": "a customer support reply"
+          }
+        }
+      ],
+      "checks": {
+        "required": ["summary", "three bullet points"],
+        "forbidden": ["guarantee"],
+        "regex": ["Write a .+ summary"],
+        "max_length": 140
+      }
+    }
+  ]
+}
